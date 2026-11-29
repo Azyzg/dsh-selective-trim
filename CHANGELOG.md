@@ -1,3 +1,9 @@
+## 0.1.53
+
+- 面板的 Web 路由接上宿主的准入检查：每个请求先过 `connection.requestRejection`（Host/Origin 围栏 +
+  浏览器令牌认证），未登录返回 401、外来 Host 返回 403；拿不到 `connection` 服务时退回「只收本机 Host」。
+- `engines.dsh` 收紧到 `>=0.2.2-rc.5`（准入接口从这个版本起可用）。
+
 ## 0.1.52
 
 - 修复「复制/转移出来的会话打不开」：`session/title` 的 `messageSeqs` 还指着原会话的 seq，重编后变成非法引用
