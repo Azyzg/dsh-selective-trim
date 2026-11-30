@@ -1,6 +1,7 @@
 // dsh-selective-trim 入口：注册 Web 路由与 ctx_dedupe 工具，具体实现在 lib/ 下
 import { 记, 状态 } from './lib/base.mjs'
 import { 处理请求, 注册去重工具, 试清除 } from './lib/api.mjs'
+import { 注册体检工具 } from './lib/doctor.mjs'
 import * as base from './lib/base.mjs'
 import * as io from './lib/io.mjs'
 import * as sessions from './lib/sessions.mjs'
@@ -31,6 +32,11 @@ export function apply(ctx) {
     注册去重工具(ctx)
   } catch (e) {
     记(`注册 ctx_dedupe 出错：${String(e && e.message)}`)
+  }
+  try {
+    注册体检工具(ctx)
+  } catch (e) {
+    记(`注册 session_doctor 出错：${String(e && e.message)}`)
   }
 }
 

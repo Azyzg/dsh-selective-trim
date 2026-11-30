@@ -44,7 +44,7 @@
 ## 目录结构
 
 ```
-index.js        入口：注册 /dsh-selective-trim 路由与 ctx_dedupe 工具，导出 __test
+index.js        入口：注册 /dsh-selective-trim 路由、ctx_dedupe 与 session_doctor 工具，导出 __test
 client.js       面板（React，按需加载）
 lib/base.mjs    路径/常量/日志/状态容器（会话 API、账库句柄）
 lib/io.mjs      会话日志读写（多帧 zstd 解析、逐帧压缩、宿主校验器调用）
@@ -59,6 +59,8 @@ lib/clean.mjs   重建（窗口裁剪、坐标清理、轮步重编）、去重�
 lib/ops.mjs     清旧轮、折叠记忆替换
 lib/transfer.mjs 复制记录、转移记录（新建会话后删原段）
 lib/api.mjs     HTTP 路由分发、ctx_dedupe 工具注册
+lib/doctor.mjs  会话体检：帧结构/位置/标题缓存/登记表四项检查，含 fix-store、fix-cache、reframe
+面板底部「体检」一行  会话显示「未命名」时点一下，把日志里的标题补进缓存（对应 POST /doctor/title）
 ```
 
 ## 安装

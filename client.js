@@ -9,6 +9,7 @@ window.__ModuleLoader__.load({
       边框: 'rgba(255,255,255,0.12)',
       次: 'rgba(255,255,255,0.58)',
       危: '#e2564d',
+      主: '#5b8def',
       警: '#d8a13a',
       好: '#4ea87a',
       行: 'rgba(255,255,255,0.04)',
@@ -193,6 +194,8 @@ window.__ModuleLoader__.load({
       const [预设表, 设预设表] = useState([])
       const [视图, 设视图] = useState('列表')
       const [表数据, 设表数据] = useState(null)
+      const [体检说, 设体检说] = useState('')
+      const [体检忙, 设体检忙] = useState('')
 
       useEffect(() => {
         if (!忙) {
@@ -542,7 +545,7 @@ window.__ModuleLoader__.load({
           h('div', { key: 'f', style: { display: 'flex', gap: 6, alignItems: 'center', marginTop: 8, flexWrap: 'wrap' } }, [
             h('button', {
               key: 't1',
-              style: { ...钮, borderColor: 表确认 === 'tools' ? 色.危 : 色.边框, color: 表确认 === 'tools' ? 色.危 : 'inherit' },
+              style: { ...钮, borderColor: 表确认 === 'tools' ? 色.主 : 色.边框, color: 表确认 === 'tools' ? 色.主 : 'inherit' },
               disabled: !!忙,
               onClick: () => (表确认 === 'tools' ? 清理选中('tools') : 设表确认('tools')),
             }, 表确认 === 'tools' ? `确认删这 ${已勾} 段的工具结果？` : '工具结果'),
@@ -551,7 +554,7 @@ window.__ModuleLoader__.load({
               style: { ...钮, borderColor: 表确认 === 'memory' ? 色.主 : 色.边框, color: 表确认 === 'memory' ? 色.主 : 'inherit' },
               disabled: !!忙,
               onClick: () => (表确认 === 'memory' ? 清理选中('memory') : 设表确认('memory')),
-            }, 表确认 === 'memory' ? `确认换成记忆这 ${已勾} 段？` : '折叠记忆'),
+            }, 表确认 === 'memory' ? `确认把前 ${已勾} 段换成记忆？` : '换成记忆'),
             h('button', {
               key: 'tc',
               style: { ...钮, borderColor: 表确认 === 'copy' ? 色.主 : 色.边框, color: 表确认 === 'copy' ? 色.主 : 'inherit' },
@@ -566,13 +569,13 @@ window.__ModuleLoader__.load({
             }, 表确认 === 'move' ? `确认搬走这 ${已勾} 段？` : '转移记录'),
             h('button', {
               key: 't2',
-              style: { ...钮, borderColor: 表确认 === 'drop' ? 色.危 : 色.边框, color: 表确认 === 'drop' ? 色.危 : 'inherit' },
+              style: { ...钮, borderColor: 表确认 === 'drop' ? 色.主 : 色.边框, color: 表确认 === 'drop' ? 色.主 : 'inherit' },
               disabled: !!忙,
               onClick: () => (表确认 === 'drop' ? 清理选中('drop') : 设表确认('drop')),
             }, 表确认 === 'drop' ? `确认整轮删掉这 ${已勾} 段？` : '整轮删除'),
           ]),
           h('div', { key: 'n', style: { ...小字, marginTop: 4 } },
-            '「工具结果」只把工具输出换成一行占位；「折叠记忆」把这几段换成账里的压缩记忆；「复制记录」把这几段原样复制成一条新会话（这条不动，不用重启）；「转移记录」把这几段搬进一条新会话再从这条删掉；「整轮删除」直接连骨架删掉。动手前自动整份备份，出问题在下面还原。'),
+            '「工具结果」把勾中那几段里的工具输出换成一行占位；「换成记忆」不是只换勾中的——它把从最早到勾选最后一行为止的整段换成账里的压缩记忆，勾选之后的内容原样保留；「复制记录」把勾中的段原样复制成一条新会话（这条不动，不用重启）；「转移记录」把勾中的段搬进一条新会话再从这条删掉；「整轮删除」把勾中那几段按整轮删掉。动手前自动整份备份，出问题在下面还原。'),
         ])
       }
 
@@ -600,6 +603,31 @@ window.__ModuleLoader__.load({
             ),
         ])
       }
+      // 会话体检（只修名字）：会话在列表里显示「未命名」时点一下，把日志里的标题补进投影缓存
+      const 修名字 = async () => {
+        if (体检忙) return
+        设体检忙('title')
+        设体检说('')
+        try {
+          const j = await 请求('/doctor/title', {})
+          设体检说(j.说 || '')
+        } catch (e) {
+          设体检说(String(e?.message || e))
+        } finally {
+          设体检忙('')
+        }
+      }
+
+      const 体检区 = () => h('div', {
+        key: 'doc',
+        style: { marginTop: 12, paddingTop: 8, borderTop: `1px solid ${色.边框}`, display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' },
+      }, [
+        h('button', { key: 'b', style: { ...钮, padding: '3px 8px', fontSize: 11 }, disabled: !!体检忙, onClick: 修名字 },
+          体检忙 ? '正在补名字…' : '体检'),
+        h('div', { key: 't', style: { ...小字, flex: 1, minWidth: 120, lineHeight: 1.5 } },
+          体检说 || '会话显示「未命名」时点一下：把日志里的标题补进缓存，列表不用点开就能显示名字。'),
+      ])
+
       const 列表 = 会话表.length
         ? 会话表.map(会话行)
         : h('div', { key: 'none', style: { ...小字, padding: 10, cursor: 'default', userSelect: 'none' } },
@@ -809,7 +837,7 @@ window.__ModuleLoader__.load({
                 h('span', { key: 'l2', style: 小字 }, '轮'),
                 h('button', {
                   key: 'b',
-                  style: { ...钮, marginLeft: 'auto', borderColor: 清确认 ? 色.危 : 色.边框, color: 清确认 ? 色.危 : 'inherit' },
+                  style: { ...钮, marginLeft: 'auto', borderColor: 清确认 ? (清旧模式 === 'all' ? 色.危 : 色.主) : 色.边框, color: 清确认 ? (清旧模式 === 'all' ? 色.危 : 色.主) : 'inherit' },
                   disabled: !!忙 || !当前,
                   onClick: () => (清确认 ? 清旧轮() : 设清确认(true)),
                 }, 清确认
@@ -867,6 +895,7 @@ window.__ModuleLoader__.load({
             结果.备份 ? h('div', { key: 'c', style: { ...小字, marginTop: 4 } }, '要重启 DSH 才会按新文件加载。') : null,
           ])
           : null,
+      体检区(),
       帮开 ? 帮助弹窗({ 关: () => 设帮开(false), 文: 帮文, 设文: 设帮文, 存: 存帮, 复: 复帮 }) : null,
       ])
     }
