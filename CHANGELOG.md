@@ -2,6 +2,10 @@
 
 - 修 `lib/sessions.mjs` 的本地 `读头`：多帧 zstd 文件上原来的写法会解压失败返回 null，导致 `origin==='subagent'` 那条过滤从来没生效过，子代理会话一直混在面板列表里。改成按 `帧边界()` 取第一帧解（同 `lib/io.mjs`）。实测列表从 14 条降到 10 条，5 个子代理会话全部隐藏。
 
+## 0.1.66
+
+- 修：生成脚本时把宿主进程的 exe（DeepSeek Harness.exe）当成了 node —— 双击会再开一个 DSH 而不是清 cookie。改成按 DSH_NODE → dsh-runtimes 下的 node.exe → Program Files\nodejs 顺序找一个真的 node
+
 ## 0.1.65
 
 - 「生成清理脚本」改成：内容没变就不重写，点完由宿主在资源管理器里选中那个 .cmd；已生成时按钮显示「打开脚本位置」
