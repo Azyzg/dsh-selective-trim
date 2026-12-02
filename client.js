@@ -135,12 +135,28 @@ window.__ModuleLoader__.load({
       const [提醒重启, 设提醒重启] = useState(false)
       const [帮开, 设帮开] = useState(false)
   const [帮文, 设帮文] = useState('')
+      const [cookie, 设cookie] = useState(null)
   useEffect(() => {
     if (!帮开) return
     请求('/help')
       .then((j) => 设帮文(j.文本 && j.文本.trim() ? j.文本 : 默认帮助文))
       .catch(() => 设帮文(默认帮助文))
   }, [帮开])
+
+  useEffect(() => {
+    请求('/cookies').then(设cookie).catch(() => {})
+  }, [])
+  const 生成cookie脚本 = async () => {
+    try {
+      const j = await 请求('/cookies/script', {})
+      设错('')
+      设注(j.下一步 || '')
+      设cookie(await 请求('/cookies'))
+    } catch (e) {
+      设错(String((e && e.message) || e))
+      设注(e.下一步 || '')
+    }
+  }
   const 存帮 = async () => {
     try {
       await 请求('/help', { 文本: 帮文 })
@@ -660,6 +676,17 @@ window.__ModuleLoader__.load({
               title: '回到会话列表',
             }, '退出 ✕'),
           ]),
+        h('div', { key: 'cookie', style: { ...小字, marginTop: 10, marginBottom: 8, paddingTop: 8, borderTop: `1px solid ${色.边框}` } }, [
+          h('div', { key: 't', style: { fontWeight: 600, marginBottom: 4, color: 'inherit' } }, 'DSH 桌面 cookie'),
+          h('div', { key: 's', style: { marginBottom: 4, opacity: 0.85 } },
+            cookie ? `${cookie.当前可读 ? '可清' : '被占用'}｜库 ${cookie.库大小KB} KB｜整库备份 ${cookie.备份数} 份 ${cookie.备份总MB} MB${cookie.上次 ? `｜上次清理 ${cookie.上次.删除条目} 条（${String(cookie.上次.时间 || '').slice(0, 16).replace('T', ' ')}）` : ''}` : '读状态中…'),
+          h('div', { key: 'd', style: { marginBottom: 6, opacity: 0.85 } }, cookie ? (cookie.当前可读 ? '现在就能清：库没被占用。' : 'DSH 正在运行，Chromium 独占着 cookie 库，插件里清不了 —— 点下面生成脚本，退出 DSH 后双击它。') : '读状态中…'),
+          h('div', { key: 'r', style: { display: 'flex', gap: 6, alignItems: 'center', flexWrap: 'wrap' } }, [
+            h('button', { key: 'g', style: { ...钮, padding: '2px 8px', fontSize: 11 }, onClick: () => { void 生成cookie脚本() } }, '生成清理脚本'),
+            h('button', { key: 'f', style: { ...钮, padding: '2px 8px', fontSize: 11 }, onClick: () => { 请求('/cookies').then(设cookie).catch(() => {}) } }, '刷新状态'),
+            cookie?.脚本 ? h('span', { key: 'p', style: { opacity: 0.75, wordBreak: 'break-all' } }, cookie.脚本) : null,
+          ]),
+        ]),
     状态条(),
           h('div', { key: 'd', style: { ...小字, marginBottom: 6 } },
             '勾掉要清的段，再选「删工具结果」或「全删」。清理不会退出这个界面，清完可以接着看。'),

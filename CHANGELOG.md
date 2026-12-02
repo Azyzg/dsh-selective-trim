@@ -2,6 +2,10 @@
 
 - 修 `lib/sessions.mjs` 的本地 `读头`：多帧 zstd 文件上原来的写法会解压失败返回 null，导致 `origin==='subagent'` 那条过滤从来没生效过，子代理会话一直混在面板列表里。改成按 `帧边界()` 取第一帧解（同 `lib/io.mjs`）。实测列表从 14 条降到 10 条，5 个子代理会话全部隐藏。
 
+## 0.1.62
+
+- 接入「清 cookies」：面板首页新增一块，显示 cookie 库大小、整库备份份数、上次清理结果，并可一键生成 `~/.dsh/selective-trim/清cookies.cmd`（退出 DSH 后双击运行，只删 `dsh-auth-*`，备份只留最近 3 份）。运行中的 DSH 独占 cookie 库，所以清理只能退出后做。
+
 ## 0.1.61
 
 - 「作者建议」出厂正文同步为当前 `~/.dsh/selective-trim/help.md`（1239 字符）
