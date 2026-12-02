@@ -639,7 +639,7 @@ window.__ModuleLoader__.load({
         style: { marginTop: 12, paddingTop: 8, borderTop: `1px solid ${色.边框}`, display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' },
       }, [
         h('button', { key: 'b', style: { ...钮, padding: '3px 8px', fontSize: 11 }, disabled: !!体检忙, onClick: 修名字 },
-          体检忙 ? '正在补名字…' : '体检'),
+          体检忙 ? '正在补名字…' : '修复会话名'),
         h('div', { key: 't', style: { ...小字, flex: 1, minWidth: 120, lineHeight: 1.5 } },
           体检说 || '会话显示「未命名」时点一下：把日志里的标题补进缓存，列表不用点开就能显示名字。'),
       ])
