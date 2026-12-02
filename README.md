@@ -1,5 +1,7 @@
 # dsh-selective-trim
 
+[![Listed on dsh-plugin.org](https://dsh-plugin.org/badges/listed.svg)](https://dsh-plugin.org/plugins/azyzg/dsh-selective-trim)
+
 给 [DeepSeek Harness](https://github.com/deepseek-ai) 用的会话上下文清理面板。侧栏点开，选一个会话，看它占多少、里面都是什么，再把不要的部分删掉——每次动文件前先备份，出问题一键还原。
 
 ## 它解决什么问题
