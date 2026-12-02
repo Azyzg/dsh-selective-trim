@@ -650,9 +650,9 @@ window.__ModuleLoader__.load({
             cookie ? `${cookie.当前可读 ? '可清' : '被占用'}｜库 ${cookie.库大小KB} KB｜整库备份 ${cookie.备份数} 份 ${cookie.备份总MB} MB${cookie.上次 ? `｜上次清理 ${cookie.上次.删除条目} 条（${String(cookie.上次.时间 || '').slice(0, 16).replace('T', ' ')}）` : ''}` : '读状态中…'),
           h('div', { key: 'd', style: { marginBottom: 6, opacity: 0.85 } }, cookie ? (cookie.当前可读 ? '现在就能清：库没被占用。' : 'DSH 正在运行，Chromium 独占着 cookie 库，插件里清不了 —— 点下面生成脚本，退出 DSH 后双击它。') : '读状态中…'),
           h('div', { key: 'r', style: { display: 'flex', gap: 6, alignItems: 'center', flexWrap: 'wrap' } }, [
-            h('button', { key: 'g', style: { ...钮, padding: '2px 8px', fontSize: 11 }, onClick: () => { void 生成cookie脚本() } }, '生成清理脚本'),
+            h('button', { key: 'g', style: { ...钮, padding: '2px 8px', fontSize: 11 }, onClick: () => { void 生成cookie脚本() } }, cookie?.脚本 ? '打开脚本位置' : '生成清理脚本'),
             h('button', { key: 'f', style: { ...钮, padding: '2px 8px', fontSize: 11 }, onClick: () => { 请求('/cookies').then(设cookie).catch(() => {}) } }, '刷新状态'),
-            cookie?.脚本 ? h('span', { key: 'p', style: { opacity: 0.75, wordBreak: 'break-all' } }, cookie.脚本) : null,
+            cookie?.脚本 ? h('div', { key: 'p', style: { opacity: 0.75, wordBreak: 'break-all', marginTop: 2 } }, `脚本：${cookie.脚本}（已生成，再点会直接打开它的位置）`) : null,
           ]),
       ])
 
